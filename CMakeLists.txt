@@ -165,6 +165,34 @@ target_compile_options(trt_builder_int8 PRIVATE
     -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
 )
 
+# ── trt_yolo_builder_fp16: YOLO11n FP16 engine builder ──────────────────────
+add_executable(trt_yolo_builder_fp16 src/build_yolo_engine_fp16.cpp)
+
+target_include_directories(trt_yolo_builder_fp16
+    PRIVATE ${PROJECT_SOURCE_DIR}/include ${CUDAToolkit_INCLUDE_DIRS} ${TRT_INCLUDE_DIR}
+)
+target_link_libraries(trt_yolo_builder_fp16
+    PRIVATE CUDA::cudart ${TRT_NVINFER_LIB} ${TRT_NVONNXPARSER_LIB}
+)
+target_compile_options(trt_yolo_builder_fp16 PRIVATE
+    -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
+)
+
+# ── trt_yolo_builder_int8: YOLO11n INT8 engine builder ──────────────────────
+add_executable(trt_yolo_builder_int8
+    src/build_yolo_engine_int8.cpp
+    src/yolo_calibrator.cpp
+)
+target_include_directories(trt_yolo_builder_int8
+    PRIVATE ${PROJECT_SOURCE_DIR}/include ${CUDAToolkit_INCLUDE_DIRS} ${TRT_INCLUDE_DIR}
+)
+target_link_libraries(trt_yolo_builder_int8
+    PRIVATE CUDA::cudart ${TRT_NVINFER_LIB} ${TRT_NVONNXPARSER_LIB}
+)
+target_compile_options(trt_yolo_builder_int8 PRIVATE
+    -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
+)
+
 # ── trt_yolo_builder: YOLO11n FP32 engine builder ───────────────────────────
 add_executable(trt_yolo_builder src/build_yolo_engine.cpp)
 
