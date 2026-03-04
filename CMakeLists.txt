@@ -118,6 +118,26 @@ target_link_libraries(trt_infer
 
 target_compile_options(trt_infer PRIVATE -Wall -Wextra -Wpedantic)
 
+# ── trt_builder_fp16: FP16 engine builder ────────────────────────────────────
+add_executable(trt_builder_fp16 src/build_engine_fp16.cpp)
+
+target_include_directories(trt_builder_fp16
+    PRIVATE
+        ${CUDAToolkit_INCLUDE_DIRS}
+        ${TRT_INCLUDE_DIR}
+)
+
+target_link_libraries(trt_builder_fp16
+    PRIVATE
+        CUDA::cudart
+        ${TRT_NVINFER_LIB}
+        ${TRT_NVONNXPARSER_LIB}
+)
+
+target_compile_options(trt_builder_fp16 PRIVATE
+    -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
+)
+
 # ── trt_builder_int8: Stage 5 INT8 PTQ engine builder ────────────────────────
 add_executable(trt_builder_int8
     src/build_engine_int8.cpp
