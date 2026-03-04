@@ -165,6 +165,46 @@ target_compile_options(trt_builder_int8 PRIVATE
     -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
 )
 
+# ── trt_yolo_builder: YOLO11n FP32 engine builder ───────────────────────────
+add_executable(trt_yolo_builder src/build_yolo_engine.cpp)
+
+target_include_directories(trt_yolo_builder
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+        ${CUDAToolkit_INCLUDE_DIRS}
+        ${TRT_INCLUDE_DIR}
+)
+
+target_link_libraries(trt_yolo_builder
+    PRIVATE
+        CUDA::cudart
+        ${TRT_NVINFER_LIB}
+        ${TRT_NVONNXPARSER_LIB}
+)
+
+target_compile_options(trt_yolo_builder PRIVATE -Wall -Wextra -Wpedantic)
+
+# ── trt_yolo_infer: YOLO11n inference + NMS benchmark ───────────────────────
+add_executable(trt_yolo_infer
+    src/infer_yolo.cpp
+    src/yolo_postprocess.cpp
+)
+
+target_include_directories(trt_yolo_infer
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+        ${CUDAToolkit_INCLUDE_DIRS}
+        ${TRT_INCLUDE_DIR}
+)
+
+target_link_libraries(trt_yolo_infer
+    PRIVATE
+        CUDA::cudart
+        ${TRT_NVINFER_LIB}
+)
+
+target_compile_options(trt_yolo_infer PRIVATE -Wall -Wextra -Wpedantic)
+
 message(STATUS "CUDA Toolkit version : ${CUDAToolkit_VERSION}")
 message(STATUS "CUDA architectures   : ${CMAKE_CUDA_ARCHITECTURES}")
 message(STATUS "Build type           : ${CMAKE_BUILD_TYPE}")
