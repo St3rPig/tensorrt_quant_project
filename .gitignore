@@ -1,0 +1,28 @@
+# ── Build artifacts ──────────────────────────────────────────────────────────
+build/
+
+# ── Python virtual environment ───────────────────────────────────────────────
+scripts/.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ── TensorRT / model files (large binaries) ──────────────────────────────────
+models/*.onnx
+models/*.engine
+models/*.cache
+models/*.trt
+
+# ── C++ compiled output ──────────────────────────────────────────────────────
+*.o
+*.a
+*.so
+*.out
+
+# ── Editor / OS noise ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
