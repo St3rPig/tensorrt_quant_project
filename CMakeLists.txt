@@ -118,6 +118,33 @@ target_link_libraries(trt_infer
 
 target_compile_options(trt_infer PRIVATE -Wall -Wextra -Wpedantic)
 
+# ── trt_builder_int8: Stage 5 INT8 PTQ engine builder ────────────────────────
+add_executable(trt_builder_int8
+    src/build_engine_int8.cpp
+    src/calibrator.cpp
+)
+
+target_include_directories(trt_builder_int8
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+        ${CUDAToolkit_INCLUDE_DIRS}
+        ${TRT_INCLUDE_DIR}
+)
+
+target_link_libraries(trt_builder_int8
+    PRIVATE
+        CUDA::cudart
+        ${TRT_NVINFER_LIB}
+        ${TRT_NVONNXPARSER_LIB}
+)
+
+# INT8 calibration API (IInt8EntropyCalibrator2, BuilderFlag::kINT8, etc.) is
+# deprecated in TRT 10.1 but still functional in 10.15.1.  Suppress the noise
+# at target scope only; other targets retain full -Wdeprecated-declarations.
+target_compile_options(trt_builder_int8 PRIVATE
+    -Wall -Wextra -Wpedantic -Wno-deprecated-declarations
+)
+
 message(STATUS "CUDA Toolkit version : ${CUDAToolkit_VERSION}")
 message(STATUS "CUDA architectures   : ${CMAKE_CUDA_ARCHITECTURES}")
 message(STATUS "Build type           : ${CMAKE_BUILD_TYPE}")
