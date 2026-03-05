@@ -7,11 +7,18 @@ __pycache__/
 *.pyc
 *.pyo
 
+# ── Local tool configs (never commit IDE / AI assistant state) ───────────────
+.claude/
+.venv/
+.cursor/
+
 # ── TensorRT / model files (large binaries) ──────────────────────────────────
-models/*.onnx
-models/*.engine
-models/*.cache
-models/*.trt
+*.onnx
+*.engine
+*.cache
+*.trt
+*.pt
+*.pth
 
 # ── C++ compiled output ──────────────────────────────────────────────────────
 *.o
@@ -22,6 +29,7 @@ models/*.trt
 # ── Editor / OS noise ────────────────────────────────────────────────────────
 .vscode/
 .idea/
+.clangd/
 *.swp
 *.swo
 *~
